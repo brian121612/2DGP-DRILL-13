@@ -119,12 +119,9 @@ class Boy:
 
     def update(self):
         self.state_machine.update()
-        # self.x = clamp(50, self.x, get_canvas_width() - 50)
-        # self.y = clamp(50, self.y, get_canvas_height() - 50)
 
-        self.x = clamp(50.0, self.x, common.court.w - common.court.w - 50.0)
-        self.y = clamp(50.0, self.y, common.court.h - common.court.h - 50.0)
-
+        self.x = clamp(50.0, self.x, common.court.w - 50.0)
+        self.y = clamp(50.0, self.y, common.court.h - 50.0)
 
     def handle_event(self, event):
         if event.key in (SDLK_LEFT, SDLK_RIGHT, SDLK_UP, SDLK_DOWN):
