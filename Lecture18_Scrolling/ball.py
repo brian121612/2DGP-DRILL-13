@@ -11,14 +11,22 @@ from state_machine import StateMachine
 
 class Ball:
     def __init__(self):
-        self.x = common.court.w // 2
-        self.y = common.court.h // 2
+        self.x = randint(0, common.court.w)
+        self.y = randint(0, common.court.h)
         self.image = load_image('ball21x21.png')
 
     def update(self):
+        self.state_machine.update()
+        self.x = self.x
+        self.y = self.y
         pass
 
     def draw(self):
-        sx = self.x - common.court.window_left  # 화면상의 x 위치
-        sy = self.y - common.court.window_bottom  # 화면상의 y 위치
-        self.image.draw(sx, sy)
+        self.image.draw(self.x, self.y)
+
+    def get_bb(self):
+        return self.x - 20, self.y - 50, self.x + 20, self.y + 50
+
+    def handle_collision(self, group, other):
+        pass
+

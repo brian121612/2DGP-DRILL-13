@@ -28,6 +28,9 @@ def init():
     common.court = Court()
     game_world.add_object(common.court, 0)
 
+    common.ball = [Ball() for i in range(100)]
+    game_world.add_object(common.ball, 1)
+
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
 
